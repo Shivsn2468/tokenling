@@ -9,12 +9,12 @@
 - [x] `.gitignore`, `LICENSE`, starter `README.md`
 - [x] Memory files: `CLAUDE.md`, PROGRESS, MEMORY, DECISIONS, GUARDRAILS, SESSION_LOG, EXPLAINED
 - [x] Slash commands: `/start`, `/wrap-up`, `/explain`
-- [ ] `git init`, first commit
-- [ ] `gh auth login` (already signed in as Shivsn2468)
-- [ ] Create the public repo with `gh repo create` and push
-- [ ] GitHub Actions workflow (ruff + pytest), read-only permissions
-- [ ] Dependabot config + user switches on Dependabot alerts in repo settings
-- [ ] Issue labels `bug`, `feature`, `idea`
+- [x] `git init`, first commit
+- [x] `gh auth login` (already signed in as Shivsn2468)
+- [x] Create the public repo with `gh repo create` and push (https://github.com/Shivsn2468/tokenling)
+- [x] GitHub Actions workflow (ruff + pytest), read-only permissions: green, 4 tests pass
+- [ ] Dependabot config (done) + user switches on Dependabot alerts in repo settings
+- [x] Issue labels `bug`, `feature`, `idea`
 - [ ] Decide how to run PyTorch locally (D-008), then tests pass on the laptop
 
 ## Phase 1 — Math and PyTorch warm-up

@@ -9,11 +9,12 @@ Phase 0 — Setup. Almost done. Blocked on decision D-008 (how to run PyTorch wi
 - `tokenling` package in `src/tokenling/` with a CLI (`cli.py`) and one command: `info`.
 - Tests in `tests/test_setup.py`. ruff check and format pass.
 - NumPy and matplotlib import fine on the laptop.
-- CI workflow (`.github/workflows/ci.yml`) and Dependabot config exist.
+- Public repo https://github.com/Shivsn2468/tokenling, branch `main`. CI is green (ruff + 4 tests on Linux).
+- Dependabot version updates run (uv + github-actions, monthly). Labels bug/feature/idea exist.
 
 ## Half-done
-- First commit, GitHub repo creation, push, labels, first CI run.
 - User must switch on Dependabot alerts in the GitHub repo settings.
+- Tag `phase-0` once the tests pass on the laptop too.
 
 ## Known bugs / blockers
 - **Smart App Control blocks PyTorch** on Windows (`torch/_C.cp313-win_amd64.pyd`), so `tokenling info`
