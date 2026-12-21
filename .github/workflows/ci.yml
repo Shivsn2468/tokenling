@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Install uv (and cache downloads between runs)
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@v10.4.2 # this action publishes exact versions only; Dependabot updates it
         with:
           enable-cache: true
 
