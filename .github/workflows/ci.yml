@@ -1,0 +1,34 @@
+# Automatic checks: run on every push and every pull request.
+# Green check = style is clean and all tests pass. Red X = something broke; click it to see what.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# Least privilege: this workflow can only read the code, never change the repo.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install uv (and cache downloads between runs)
+        uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+
+      - name: Install Python and the exact locked libraries
+        run: uv sync --locked
+
+      - name: Style check (ruff)
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Tests (pytest)
+        run: uv run pytest

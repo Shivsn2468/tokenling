@@ -1,0 +1,55 @@
+[project]
+name = "tokenling"
+version = "0.1.0"
+description = "A tiny GPT built from scratch to learn how transformers work."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Shivsn2468" }]
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "torch>=2.16.0",
+    "tqdm>=4.70.2",
+]
+
+# The `tokenling` command you type in the terminal runs tokenling.cli:main().
+[project.scripts]
+tokenling = "tokenling.cli:main"
+
+[dependency-groups]
+# Tools only needed while developing (tests, style checks).
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+
+# ---- PyTorch: always use the CPU-only build ----
+# The default PyTorch download on Linux includes GPU code and is several GB.
+# The CPU-only build is much smaller, which keeps installs and GitHub checks fast.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+# ---- Tests ----
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+# ---- Style checker ----
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+# E/F: common errors, I: import order, B: likely bugs, UP: modern Python syntax
+select = ["E", "F", "I", "B", "UP"]
